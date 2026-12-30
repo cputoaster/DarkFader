@@ -170,7 +170,7 @@ class PulseDimmerService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_darkfader)
             .setContentTitle("Dark Fader Active")
             .setContentText(contentText)
             .setOngoing(true)

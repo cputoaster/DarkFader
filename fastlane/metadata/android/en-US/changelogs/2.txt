@@ -1,0 +1,2 @@
+• Replace default launcher icon with the custom Dark Fader adaptive icon (including Material You themed icon support).
+• Add custom monochrome status bar icon for the active dimmer notification.
