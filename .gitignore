@@ -22,6 +22,9 @@ Thumbs.db
 *.jks
 *.keystore
 keystore.properties
+.secrets/
+*-service-account*.json
+*play-publisher*.json
 
 # Logs
 *.log

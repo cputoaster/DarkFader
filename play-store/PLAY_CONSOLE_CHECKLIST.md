@@ -91,3 +91,15 @@ app/build/outputs/bundle/release/app-release.aab
 ```
 
 > **Note:** Enable **Play App Signing** in Play Console (recommended/required for new apps). Google manages the final app signing key while your local `.jks` serves as the upload key.
+
+## 4. Automated Upload via Google Play Developer API
+
+After uploading the **first** signed `.aab` once manually in Play Console (required by Google to register `com.cputoasters.darkfader` for API access), use [`play-store/upload_play_store.py`](upload_play_store.py) with the local service account key (`.secrets/play-publisher-key.json`, gitignored):
+
+```bash
+# Upload store listing text + icon + feature graphic + phone/tablet screenshots
+uv run play-store/upload_play_store.py --upload-metadata --upload-images
+
+# Upload a future signed AAB to internal testing as a draft release
+uv run play-store/upload_play_store.py --aab app/build/outputs/bundle/release/app-release.aab --track internal --release-status draft
+```
