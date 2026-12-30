@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MovieBiker" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.DarkFader" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">#0E1318</item>
     </style>
 </resources>

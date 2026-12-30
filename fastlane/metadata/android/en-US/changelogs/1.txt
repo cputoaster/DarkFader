@@ -1,0 +1,7 @@
+Initial release of Dark Fader:
+• Standard Bluetooth LE Heart Rate (0x180D) scanning, battery reading, and auto-reconnect.
+• Configurable lower/upper BPM limits and fade-to-black margin (default 10 bpm).
+• Smooth overlay dimming that detaches completely inside your target zone.
+• Adaptive dark Material 3 UI for tablets and phones.
+• Optional low-glare directional cues and built-in Demo Mode.
+• 100% offline with zero data collection.

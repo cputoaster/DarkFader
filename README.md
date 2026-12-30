@@ -1,4 +1,4 @@
-# MovieBiker
+# Dark Fader
 
 An Android app that helps you stay in your target heart-rate zone while watching movies on an exercise bike or trainer. Connect any standard Bluetooth LE heart rate monitor, set your lower and upper BPM limits, and start watching in your favorite video app—if your pulse drifts outside your zone, the screen smoothly fades toward black.
 
@@ -72,14 +72,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Note on DRM Video Apps
 
-MovieBiker uses a standard Android `TYPE_APPLICATION_OVERLAY` window with `FLAG_NOT_FOCUSABLE` and `FLAG_NOT_TOUCHABLE`. When your heart rate is in range, the overlay window is completely removed. Depending on device hardware and Android version, some DRM-protected video streams (Widevine L1) may interact differently with system overlays—test with your preferred video app using Demo Mode first.
+Dark Fader uses a standard Android `TYPE_APPLICATION_OVERLAY` window with `FLAG_NOT_FOCUSABLE` and `FLAG_NOT_TOUCHABLE`. When your heart rate is in range, the overlay window is completely removed. Depending on device hardware and Android version, some DRM-protected video streams (Widevine L1) may interact differently with system overlays—test with your preferred video app using Demo Mode first.
 
 ## Project Structure
 
 ```text
-app/src/main/kotlin/com/cputoasters/moviebiker/
+app/src/main/kotlin/com/cputoasters/darkfader/
 ├── MainActivity.kt               # Edge-to-edge activity hosting the Compose UI
-├── MovieBikerApp.kt              # Application holding the session repository
+├── DarkFaderApp.kt               # Application holding the session repository
 ├── ble/
 │   ├── BleHeartRateManager.kt    # BLE scanning, GATT lifecycle, battery read, auto-reconnect
 │   └── HeartRatePacketParser.kt  # Bluetooth SIG 0x2A37 parser (uint8/uint16 + contact bits)
@@ -93,9 +93,15 @@ app/src/main/kotlin/com/cputoasters/moviebiker/
 ├── service/
 │   └── PulseDimmerService.kt     # Foreground service & notification controls
 └── ui/
-    ├── MovieBikerScreen.kt       # Adaptive Material 3 Compose UI
+    ├── DarkFaderScreen.kt        # Adaptive Material 3 Compose UI
     └── theme/                    # Dark theme & typography
 ```
+
+## Google Play Store & Privacy
+
+- [Privacy Policy](PRIVACY_POLICY.md) — 100% offline, zero data collection, no internet permission.
+- [Play Console Submission Checklist](play-store/PLAY_CONSOLE_CHECKLIST.md) — store listing metadata, compliance declarations, and signed `.aab` build instructions.
+- Store listing metadata, graphics, and screenshots live under [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/).
 
 ## License
 

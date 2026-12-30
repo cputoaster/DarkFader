@@ -21,6 +21,7 @@ Thumbs.db
 *.ap_
 *.jks
 *.keystore
+keystore.properties
 
 # Logs
 *.log

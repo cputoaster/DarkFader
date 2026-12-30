@@ -1,0 +1,29 @@
+Turn movie night into a steady workout. Dark Fader connects to any standard Bluetooth LE heart rate monitor and gently dims your screen whenever your pulse drifts outside your target zone—giving you an instant, effortless nudge to keep pedaling or ease off.
+
+HOW IT WORKS
+• Set your lower and upper heart rate limits (for example, 120–155 bpm).
+• Choose your Fade-to-Black Margin (default: 10 bpm, adjustable from 1–30 bpm).
+• Inside your zone, your screen stays at normal brightness—and Dark Fader completely detaches its overlay window so nothing sits on top of your video.
+• Drift outside your zone and the screen smoothly fades toward black, reaching full dark at your fade margin (for example, ≤ 110 bpm or ≥ 165 bpm with default settings).
+• If your sensor disconnects or loses signal, the screen automatically returns to normal brightness so it never gets stuck dark.
+
+WORKS WITH STANDARD BLUETOOTH HEART RATE SENSORS
+Dark Fader uses the standard Bluetooth LE Heart Rate Service (0x180D / 0x2A37), so it works with Polar (Verity Sense, H10, OH1, H9), Garmin, Wahoo (TICKR), Coospo, Scosche, Magene, Coros, Suunto, and other standard BLE heart rate straps and optical armbands. Battery level (0x180F) and skin contact indicators are shown whenever your sensor reports them.
+
+BUILT FOR TABLETS AND PHONES
+• Adaptive dark Material 3 interface: two-column dashboard in tablet/landscape view, streamlined single-column layout on phones.
+• Live BPM readout, zone status badge, and interactive brightness fade curve bar.
+• Dual-thumb range slider plus precision −5 / −1 / +1 / +5 stepper buttons.
+• Optional subtle, low-glare directional cue ("Pedal faster" / "Ease off") when darkened, with a stop hint when nearly black.
+• Auto-reconnect with exponential backoff if your sensor briefly drops out.
+• Built-in Demo / Simulation Mode so you can preview the zone curve and dimming behavior before putting on your sensor.
+• Ongoing notification with live BPM, darkness percentage, and a one-tap Stop Dimmer button.
+
+100% PRIVATE & OFFLINE
+• No internet permission required.
+• No account, no cloud sync, no ads, no analytics, and zero data collection.
+• Your heart rate is processed strictly on-device in real time and never recorded or uploaded.
+
+NOTES
+• Requires Android 12+ and a Bluetooth LE heart rate monitor broadcasting live heart rate (optical armbands like Polar Verity Sense must be in Heart Rate broadcast mode).
+• System overlay dimming uses Android's standard TYPE_APPLICATION_OVERLAY window. Depending on device hardware and Android version, some DRM-protected video apps may interact differently with overlays—test with your preferred video app using Demo Mode first.

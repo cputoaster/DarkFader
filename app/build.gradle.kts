@@ -1,24 +1,65 @@
+import java.util.Properties
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.kotlin.serialization)
 }
 
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+  keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
+val releaseStoreFile: String? =
+  keystoreProperties.getProperty("storeFile")
+    ?: System.getenv("DARKFADER_KEYSTORE_PATH")
+val releaseStorePassword: String? =
+  keystoreProperties.getProperty("storePassword")
+    ?: System.getenv("DARKFADER_STORE_PASSWORD")
+val releaseKeyAlias: String? =
+  keystoreProperties.getProperty("keyAlias")
+    ?: System.getenv("DARKFADER_KEY_ALIAS")
+val releaseKeyPassword: String? =
+  keystoreProperties.getProperty("keyPassword")
+    ?: System.getenv("DARKFADER_KEY_PASSWORD")
+val hasReleaseSigning: Boolean =
+  !releaseStoreFile.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank()
+
 android {
-  namespace = "com.cputoasters.moviebiker"
+  namespace = "com.cputoasters.darkfader"
   compileSdk = 36
   defaultConfig {
-    applicationId = "com.cputoasters.moviebiker"
+    applicationId = "com.cputoasters.darkfader"
     minSdk = 31
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
   }
 
+  signingConfigs {
+    if (hasReleaseSigning) {
+      create("release") {
+        storeFile = file(releaseStoreFile!!)
+        storePassword = releaseStorePassword
+        keyAlias = releaseKeyAlias
+        keyPassword = releaseKeyPassword
+      }
+    }
+  }
+
   buildTypes {
     release {
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      if (hasReleaseSigning) {
+        signingConfig = signingConfigs.getByName("release")
+      }
     }
   }
   compileOptions {
